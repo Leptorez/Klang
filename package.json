@@ -1,0 +1,66 @@
+{
+ "name": "soundroom",
+ "version": "4.0.0",
+ "description": "Klang music and ambience player",
+ "author": "Klang",
+ "main": "dist-electron/main.js",
+ "scripts": {
+  "build": "tsc -p tsconfig.json && tsc -p tsconfig.electron.json && vite build",
+  "start": "npm run build && electron .",
+  "dist:win": "npm run build && electron-builder --win --publish never",
+  "dist:dir": "npm run build && electron-builder --win --dir --publish never",
+  "dist:installer": "npm run dist:dir && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-installer.ps1"
+ },
+ "dependencies": {
+  "music-metadata": "^11.0.0"
+ },
+ "devDependencies": {
+  "@tailwindcss/vite": "^4.0.0",
+  "@types/node": "^22.0.0",
+  "@types/react": "^19.0.0",
+  "@types/react-dom": "^19.0.0",
+  "@vitejs/plugin-react": "^4.3.0",
+  "electron": "^39.0.0",
+  "electron-builder": "^26.0.0",
+  "react": "^19.0.0",
+  "react-dom": "^19.0.0",
+  "tailwindcss": "^4.0.0",
+  "typescript": "^5.7.0",
+  "vite": "^6.0.0",
+  "lucide-react": "^0.460.0",
+  "@fontsource/inter": "^5.1.0"
+ },
+ "build": {
+  "appId": "app.klang.player",
+  "productName": "Klang",
+  "files": [
+   "dist/**",
+   "dist-electron/**",
+   "package.json"
+  ],
+  "directories": {
+   "output": "release"
+  },
+  "win": {
+   "icon": "installer/klang.ico",
+   "target": [
+    "nsis",
+    "portable"
+   ]
+  },
+  "nsis": {
+   "oneClick": false,
+   "allowToChangeInstallationDirectory": true,
+   "artifactName": "Klang-Setup-NSIS-${version}.${ext}"
+  },
+  "portable": {
+   "artifactName": "Klang-Portable-${version}.${ext}"
+  },
+  "extraResources": [
+   {
+    "from": "assets/ambience",
+    "to": "ambience"
+   }
+  ]
+ }
+}

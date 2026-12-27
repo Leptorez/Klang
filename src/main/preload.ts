@@ -1,0 +1,4 @@
+import { contextBridge, ipcRenderer, webUtils } from 'electron';
+const call = (name: string) => (...args: unknown[]) => ipcRenderer.invoke(name, ...args);
+contextBridge.exposeInMainWorld('api', { search: call('search'), title: call('title'), pickFiles: call('files'), keys: call('keys'), saveKeys: call('saveKeys'), open: call('open'), spotifyTracks: call('spotifyTracks'), getConfig: call('getConfig'), setConfig: call('setConfig'), globalKeys: call('globalKeys'),
+  onShortcut: (run: (id: string) => void) => { const f = (_e: unknown, id: string) => run(id); ipcRenderer.on('shortcut', f); return () => { ipcRenderer.removeListener('shortcut', f); }; }, tools: call('tools'), resolve: call('resolve'), ambience: call('ambience'), setAmbience: call('setAmbience'), setMiniMode: call('setMiniMode'), getMiniMode: call('getMiniMode'), pathFor: (f: File) => webUtils.getPathForFile(f) });

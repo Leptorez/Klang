@@ -1,0 +1,490 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/700.css";
+
+:root {
+  color-scheme: dark;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Surface layers synced with the Klang 4.0.0 dark installer */
+  --bg-base: #0d0f0e;
+  --bg-content: #111413;
+  --bg-panel: #141716;
+  --bg-card: #181c1a;
+  --bg-elevated: #1e2321;
+  --bg-hover: #242a27;
+  --bg-player: #101312;
+
+  /* Subtle hairline borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Controlled emerald accent matching installer emblem */
+  --accent: #1db954;
+  --accent-hover: #24c65d;
+  --accent-active: #189e47;
+  --accent-soft: rgba(29, 185, 84, 0.13);
+  --accent-border: rgba(29, 185, 84, 0.36);
+  --accent-ring: rgba(29, 185, 84, 0.45);
+
+  /* Text hierarchy */
+  --text-primary: #f2f5f3;
+  --text-secondary: #a8b1ac;
+  --text-muted: #76807b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  user-select: none;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tabular numbers for timecodes, counters, and indices */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease),
+    color 140ms var(--ease), transform 140ms var(--ease), opacity 140ms var(--ease);
+}
+
+button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+label:has(input:focus-visible) {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--accent-ring);
+}
+
+/* Text & password inputs */
+input:not([type="range"]):not([type="checkbox"]) {
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.55rem 0.9rem;
+  user-select: text;
+  outline: none;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), box-shadow 140ms var(--ease);
+}
+
+input:not([type="range"]):not([type="checkbox"])::placeholder {
+  color: var(--text-muted);
+}
+
+input:not([type="range"]):not([type="checkbox"]):hover {
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+input:not([type="range"]):not([type="checkbox"]):focus {
+  border-color: var(--accent-border);
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Surface helpers */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.content-surface {
+  background:
+    radial-gradient(900px 320px at 12% -10%, rgba(29, 185, 84, 0.065), transparent 60%),
+    var(--bg-content);
+  border: 1px solid var(--border-subtle);
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+
+.card:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+.card-active {
+  background: linear-gradient(180deg, rgba(29, 185, 84, 0.09), rgba(24, 28, 26, 0.98));
+  border-color: var(--accent-border);
+}
+
+/* Buttons */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.45rem 0.95rem;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pill:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.pill-accent {
+  background: var(--accent);
+  border-color: transparent;
+  color: #09100b;
+}
+
+.pill-accent:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: transparent;
+}
+
+.pill-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-hover);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  padding: 0.45rem;
+  color: var(--text-secondary);
+}
+
+.icon:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.green {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: #09100b;
+  padding: 0.45rem;
+}
+
+.green:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: scale(1.04);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  border-radius: 6px;
+  padding: 0.12rem 0.42rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.badge-accent {
+  background: var(--accent-soft);
+  color: #46d978;
+  border-color: var(--accent-border);
+}
+
+/* Custom dark range sliders (scrubber, volume, ambience) */
+input[type="range"].klang-range {
+  --fill: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].klang-range:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+input[type="range"].klang-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--fill),
+    rgba(255, 255, 255, 0.15) var(--fill),
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  transition: height 120ms var(--ease);
+}
+
+input[type="range"].klang-range:hover:not(:disabled)::-webkit-slider-runnable-track {
+  height: 5px;
+}
+
+input[type="range"].klang-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #f2f5f3;
+  border: 2px solid var(--accent);
+  margin-top: -4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 130ms var(--ease), transform 130ms var(--ease);
+}
+
+input[type="range"].klang-range:hover:not(:disabled)::-webkit-slider-thumb,
+input[type="range"].klang-range:focus-visible::-webkit-slider-thumb,
+input[type="range"].klang-range.always-thumb::-webkit-slider-thumb {
+  opacity: 1;
+  transform: scale(1);
+}
+
+input[type="range"].klang-range:focus-visible {
+  box-shadow: none;
+}
+
+input[type="range"].klang-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* View & panel transitions */
+.view {
+  animation: enter 0.18s var(--ease);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.indicator {
+  transition: transform 0.2s var(--ease);
+}
+
+.slide {
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), display 0.2s allow-discrete;
+}
+
+@starting-style {
+  .slide {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+
+.slide.closed {
+  display: none;
+  opacity: 0;
+  transform: translateX(14px);
+}
+
+/* Equalizer bars inspired by the Klang installer emblem */
+.eq {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+}
+
+.eq span {
+  display: block;
+  width: 2.5px;
+  border-radius: 9999px;
+  background: var(--accent);
+  height: 4px;
+  transition: height 180ms var(--ease), opacity 180ms var(--ease);
+}
+
+.eq.active span {
+  animation: eq-bounce 950ms ease-in-out infinite;
+}
+
+.eq span:nth-child(1) { animation-delay: 0ms; height: 5px; }
+.eq span:nth-child(2) { animation-delay: -260ms; height: 10px; }
+.eq span:nth-child(3) { animation-delay: -520ms; height: 14px; }
+.eq span:nth-child(4) { animation-delay: -180ms; height: 8px; }
+.eq span:nth-child(5) { animation-delay: -410ms; height: 4px; }
+
+@keyframes eq-bounce {
+  0%, 100% { height: 4px; opacity: 0.72; }
+  50% { height: 14px; opacity: 1; }
+}
+
+.popover-in {
+  animation: pop-in 140ms var(--ease);
+  transform-origin: bottom right;
+}
+
+.dropdown-in {
+  animation: drop-in 120ms var(--ease);
+  transform-origin: top center;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+}
+
+/* Vertical EQ band sliders */
+.eq-slider-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 112px;
+}
+
+input[type="range"].eq-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 108px;
+  height: 20px;
+  background: transparent;
+  transform: rotate(-90deg);
+  cursor: pointer;
+}
+
+input[type="range"].eq-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"].eq-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #f2f5f3;
+  border: 2px solid var(--accent);
+  margin-top: -4.5px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  transition: transform 120ms var(--ease), background-color 120ms var(--ease);
+}
+
+input[type="range"].eq-range:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"].eq-range:focus-visible {
+  box-shadow: none;
+}
+
+input[type="range"].eq-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* Always-on-Top Mini-Player drag helpers */
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Consistent right gutter so NOW PLAYING never hugs the edge or scrollbar */
+.panel-scroll {
+  scrollbar-gutter: stable;
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes enter {
+    from { opacity: 0; }
+  }
+  .indicator {
+    transition: none;
+  }
+  .slide,
+  .slide.closed {
+    transform: none;
+    transition-duration: 0.08s;
+  }
+  .eq.active span {
+    animation: none;
+    opacity: 1;
+  }
+  .popover-in,
+  .dropdown-in {
+    animation: none;
+  }
+  button,
+  .card,
+  input[type="range"].klang-range::-webkit-slider-thumb,
+  input[type="range"].klang-range::-webkit-slider-runnable-track,
+  input[type="range"].eq-range::-webkit-slider-thumb {
+    transition: none;
+  }
+}
