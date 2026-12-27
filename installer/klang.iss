@@ -14,6 +14,13 @@
   #define OutputDir "..\release"
 #endif
 
+#ifndef BundledBinDir
+  #define BundledBinDir "..\resources\bin"
+#endif
+
+#define HaveYtdlp FileExists(AddBackslash(BundledBinDir) + "yt-dlp.exe")
+#define HaveFfmpeg FileExists(AddBackslash(BundledBinDir) + "ffmpeg.exe")
+
 #define AppName "Klang"
 #define LegacyAppName "Soundroom"
 #define AppExeName "Klang.exe"
@@ -69,9 +76,15 @@ russian.WelcomeSmartScreen=Примечание SmartScreen: эта сборка
 russian.FinishedSmartScreen=Примечание: если Windows SmartScreen покажет предупреждение при первом запуске, нажмите «Подробнее» -> «Выполнить в любом случае».%n%nЗаписи эмбиента и файл CREDITS.md установлены в resources\ambience.
 russian.GroupShortcuts=Ярлыки:
 russian.GroupStreaming=Стриминг YouTube (необязательно):
+russian.TypeFull=Полная установка (Klang + инструменты стриминга)
+russian.TypeCompact=Компактная установка (только Klang, локальные файлы и превью)
+russian.TypeCustom=Выборочная установка
+russian.CompCore=Klang (основное приложение + 6 записей эмбиента и CREDITS.md)
+russian.CompStreamingBundled=Встроенные yt-dlp / ffmpeg (установка в resources\bin)
+russian.CompStreamingDownload=Поддержка стриминга YouTube (проверка/загрузка yt-dlp и ffmpeg через winget)
 russian.TaskDesktopIcon=Создать ярлык на рабочем столе
 russian.TaskStartMenuIcon=Создать ярлык в меню «Пуск»
-russian.TaskInstallYtdlp=Проверить и установить yt-dlp / ffmpeg через winget (для полных треков YouTube)
+russian.TaskInstallYtdlp=Проверить и установить недостающие yt-dlp / ffmpeg через winget (не блокирует установку при отсутствии сети)
 russian.TaskUpdateYtdlp=Обновить yt-dlp через winget (если потоки перестали работать)
 russian.ReadyHeaderMode=Режим установки:
 russian.ReadyModeFresh=Чистая установка
@@ -80,16 +93,19 @@ russian.ReadyModeLegacyUpgrade=Обновление поверх Soundroom NSIS 
 russian.ReadyHeaderTools=Инструменты стриминга:
 russian.ReadyHeaderAssets=Ресурсы:
 russian.ReadyAssetsValue=Аудиозаписи эмбиента (6 .ogg) + CREDITS.md -> resources\ambience
+russian.ReadyBundledBin=Встроенные бинарники в установщике:
 russian.ReadyHeaderSmartScreen=Безопасность (SmartScreen):
 russian.ReadySmartScreenValue=Неподписанная сборка: при запуске Windows может запросить подтверждение («Подробнее» -> «Выполнить в любом случае»).
 russian.ToolFound=найден
+russian.ToolBundled=встроен (будет установлен в resources\bin)
 russian.ToolMissing=не найден
 russian.LogTitle=Журнал установки:
 russian.LogStarting=Инициализация установки Klang {#AppVersion}...
 russian.LogUpgradeDetected=Обнаружена существующая установка - конфиг в %APPDATA%\soundroom не будет затронут.
 russian.LogLegacyDetected=Обнаружена старая NSIS-установка Soundroom. Пользовательские данные сохраняются.
-russian.LogConfigFound=Найден существующий файл config.json - настройки будут сохранены.
+russian.LogConfigFound=Найдены пользовательские данные в %APPDATA%\soundroom (%1) - перезапись отключена.
 russian.LogFilesDone=Файлы приложения, ambience/*.ogg и CREDITS.md установлены.
+russian.LogBundledToolsDone=Встроенные yt-dlp/ffmpeg скопированы в {app}\resources\bin.
 russian.LogShortcutsDone=Ярлыки созданы.
 russian.LogCheckingTools=Проверка yt-dlp и ffmpeg...
 russian.LogInstallingYtdlp=Запуск winget для установки/обновления yt-dlp...
@@ -108,9 +124,15 @@ english.WelcomeSmartScreen=SmartScreen note: this build is unsigned, so Windows 
 english.FinishedSmartScreen=Note: if Windows SmartScreen warns on first launch, click "More info" -> "Run anyway".%n%nBundled ambience recordings and CREDITS.md were installed to resources\ambience.
 english.GroupShortcuts=Shortcuts:
 english.GroupStreaming=YouTube streaming (optional):
+english.TypeFull=Full installation (Klang + streaming tools)
+english.TypeCompact=Compact installation (Klang, local files & previews only)
+english.TypeCustom=Custom installation
+english.CompCore=Klang (core application + 6 ambience recordings & CREDITS.md)
+english.CompStreamingBundled=Bundled yt-dlp / ffmpeg (install to resources\bin)
+english.CompStreamingDownload=YouTube streaming support (check/download yt-dlp & ffmpeg via winget)
 english.TaskDesktopIcon=Create a Desktop shortcut
 english.TaskStartMenuIcon=Create a Start Menu shortcut
-english.TaskInstallYtdlp=Check and install yt-dlp / ffmpeg via winget (for full-track YouTube playback)
+english.TaskInstallYtdlp=Check and install missing yt-dlp / ffmpeg via winget (non-blocking if offline)
 english.TaskUpdateYtdlp=Update yt-dlp via winget (if streams stop working)
 english.ReadyHeaderMode=Install mode:
 english.ReadyModeFresh=Fresh install
@@ -119,16 +141,19 @@ english.ReadyModeLegacyUpgrade=Upgrade over legacy Soundroom NSIS install (%APPD
 english.ReadyHeaderTools=Streaming tools:
 english.ReadyHeaderAssets=Bundled resources:
 english.ReadyAssetsValue=Ambience recordings (6 .ogg) + CREDITS.md -> resources\ambience
+english.ReadyBundledBin=Bundled binaries in installer:
 english.ReadyHeaderSmartScreen=Security (SmartScreen):
 english.ReadySmartScreenValue=Unsigned build: Windows may prompt "More info" -> "Run anyway" on launch.
 english.ToolFound=found
+english.ToolBundled=bundled (will install to resources\bin)
 english.ToolMissing=missing
 english.LogTitle=Install log:
 english.LogStarting=Starting Klang {#AppVersion} installation...
 english.LogUpgradeDetected=Existing installation detected - %APPDATA%\soundroom config will be preserved.
 english.LogLegacyDetected=Legacy Soundroom NSIS install detected. User data will be preserved.
-english.LogConfigFound=Existing config.json found - settings will be preserved.
+english.LogConfigFound=Existing user data found in %APPDATA%\soundroom (%1) - will NOT be overwritten.
 english.LogFilesDone=Application files, ambience/*.ogg, and CREDITS.md installed.
+english.LogBundledToolsDone=Bundled yt-dlp/ffmpeg copied to {app}\resources\bin.
 english.LogShortcutsDone=Shortcuts created.
 english.LogCheckingTools=Checking yt-dlp and ffmpeg...
 english.LogInstallingYtdlp=Running winget to install/update yt-dlp...
@@ -142,10 +167,23 @@ english.StatusWingetFfmpeg=Installing ffmpeg via winget...
 english.UninstallDataPrompt=Also delete Klang/Soundroom user data (%APPDATA%\soundroom)?%n%nThis includes playlists, library, shortcuts, ambience levels, custom ambience files, and the local bin folder.%n%nChoose "No" to keep your data for future installs.
 english.LaunchProgram=Launch %1
 
+[Types]
+Name: "full"; Description: "{cm:TypeFull}"
+Name: "compact"; Description: "{cm:TypeCompact}"
+Name: "custom"; Description: "{cm:TypeCustom}"; Flags: iscustom
+
+[Components]
+Name: "core"; Description: "{cm:CompCore}"; Types: full compact custom; Flags: fixed
+#if HaveYtdlp || HaveFfmpeg
+Name: "streaming"; Description: "{cm:CompStreamingBundled}"; Types: full custom
+#else
+Name: "streaming"; Description: "{cm:CompStreamingDownload}"; Types: full custom
+#endif
+
 [Tasks]
 Name: "desktopicon"; Description: "{cm:TaskDesktopIcon}"; GroupDescription: "{cm:GroupShortcuts}"; Flags: checkedonce
 Name: "startmenuicon"; Description: "{cm:TaskStartMenuIcon}"; GroupDescription: "{cm:GroupShortcuts}"; Flags: checkedonce
-Name: "installytdlp"; Description: "{cm:TaskInstallYtdlp}"; GroupDescription: "{cm:GroupStreaming}"; Flags: checkedonce; Check: NeedsStreamingTools
+Name: "installytdlp"; Description: "{cm:TaskInstallYtdlp}"; GroupDescription: "{cm:GroupStreaming}"; Flags: checkedonce; Check: ShouldOfferStreamingDownload
 Name: "updateytdlp"; Description: "{cm:TaskUpdateYtdlp}"; GroupDescription: "{cm:GroupStreaming}"; Flags: unchecked; Check: HasAllStreamingTools
 
 [InstallDelete]
@@ -154,8 +192,16 @@ Type: files; Name: "{app}\Soundroom.exe"
 
 [Files]
 ; Includes Klang.exe, resources\app.asar, resources\ambience\*.ogg, and resources\ambience\CREDITS.md
-Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; Excludes resources\bin\* so optional yt-dlp.exe/ffmpeg.exe are controlled solely by the "streaming" component.
+Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "resources\bin\*"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "klang.ico"; DestDir: "{app}"; Flags: ignoreversion
+; Optional bundled streaming binaries placed in {app}\resources\bin (exact path checked by src/main/resolver.ts)
+#if HaveYtdlp
+Source: "{#BundledBinDir}\yt-dlp.exe"; DestDir: "{app}\resources\bin"; Components: streaming; Flags: ignoreversion
+#endif
+#if HaveFfmpeg
+Source: "{#BundledBinDir}\ffmpeg.exe"; DestDir: "{app}\resources\bin"; Components: streaming; Flags: ignoreversion
+#endif
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExeName}"; IconFilename: "{app}\klang.ico"; Comment: "{#AppName} (formerly {#LegacyAppName})"; Tasks: startmenuicon
@@ -221,14 +267,59 @@ begin
   Result := FindToolPath('ffmpeg.exe') <> '';
 end;
 
-function NeedsStreamingTools: Boolean;
+function HasBundledYtdlpDef: Boolean;
 begin
-  Result := (not HasYtDlp) or (not HasFfmpeg);
+#if HaveYtdlp
+  Result := True;
+#else
+  Result := False;
+#endif
+end;
+
+function HasBundledFfmpegDef: Boolean;
+begin
+#if HaveFfmpeg
+  Result := True;
+#else
+  Result := False;
+#endif
+end;
+
+function NeedsStreamingTools: Boolean;
+var
+  WillHaveYt, WillHaveFf: Boolean;
+begin
+  WillHaveYt := HasYtDlp or (WizardIsComponentSelected('streaming') and HasBundledYtdlpDef);
+  WillHaveFf := HasFfmpeg or (WizardIsComponentSelected('streaming') and HasBundledFfmpegDef);
+  Result := (not WillHaveYt) or (not WillHaveFf);
+end;
+
+function ShouldOfferStreamingDownload: Boolean;
+begin
+  Result := WizardIsComponentSelected('streaming') and NeedsStreamingTools;
 end;
 
 function HasAllStreamingTools: Boolean;
 begin
   Result := HasYtDlp and HasFfmpeg;
+end;
+
+function PreservedUserItems: String;
+var
+  Items: String;
+  Base: String;
+begin
+  Items := '';
+  Base := AddBackslash(UserDataDir);
+  if FileExists(Base + 'config.json') then Items := Items + 'config.json, ';
+  if FileExists(Base + 'files.json') then Items := Items + 'files.json, ';
+  if FileExists(Base + 'keys.json') then Items := Items + 'keys.json, ';
+  if DirExists(Base + 'Local Storage') then Items := Items + 'Local Storage, ';
+  if DirExists(Base + 'ambience') then Items := Items + 'ambience, ';
+  if DirExists(Base + 'Cache') then Items := Items + 'Cache, ';
+  if Length(Items) > 2 then
+    Delete(Items, Length(Items) - 1, 2);
+  Result := Items;
 end;
 
 function FindWinget: String;
@@ -324,6 +415,7 @@ var
 begin
   S := '';
   if MemoDirInfo <> '' then S := S + MemoDirInfo + NewLine + NewLine;
+  if MemoComponentsInfo <> '' then S := S + MemoComponentsInfo + NewLine + NewLine;
   if MemoGroupInfo <> '' then S := S + MemoGroupInfo + NewLine + NewLine;
 
   S := S + CustomMessage('ReadyHeaderMode') + NewLine + Space;
@@ -340,8 +432,14 @@ begin
   YtPath := FindToolPath('yt-dlp.exe');
   FfPath := FindToolPath('ffmpeg.exe');
   S := S + CustomMessage('ReadyHeaderTools') + NewLine;
-  S := S + Space + 'yt-dlp: ' + ToolStatusText(YtPath <> '', YtPath) + NewLine;
-  S := S + Space + 'ffmpeg: ' + ToolStatusText(FfPath <> '', FfPath) + NewLine + NewLine;
+  if HasBundledYtdlpDef and WizardIsComponentSelected('streaming') then
+    S := S + Space + 'yt-dlp: ' + CustomMessage('ToolBundled') + NewLine
+  else
+    S := S + Space + 'yt-dlp: ' + ToolStatusText(YtPath <> '', YtPath) + NewLine;
+  if HasBundledFfmpegDef and WizardIsComponentSelected('streaming') then
+    S := S + Space + 'ffmpeg: ' + CustomMessage('ToolBundled') + NewLine + NewLine
+  else
+    S := S + Space + 'ffmpeg: ' + ToolStatusText(FfPath <> '', FfPath) + NewLine + NewLine;
 
   if MemoTasksInfo <> '' then S := S + MemoTasksInfo + NewLine + NewLine;
 
@@ -380,7 +478,7 @@ end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 var
-  YtPath, FfPath: String;
+  YtPath, FfPath, Kept: String;
 begin
   if CurStep = ssInstall then
   begin
@@ -392,8 +490,9 @@ begin
     else if HasPrevNsis then
       AppendLog(CustomMessage('LogLegacyDetected'));
 
-    if FileExists(AddBackslash(UserDataDir) + 'config.json') then
-      AppendLog(CustomMessage('LogConfigFound'));
+    Kept := PreservedUserItems;
+    if Kept <> '' then
+      AppendLog(FmtMessage(CustomMessage('LogConfigFound'), [Kept]));
 
     AppendLog(CustomMessage('LogCheckingTools'));
     YtPath := FindToolPath('yt-dlp.exe');
@@ -404,10 +503,12 @@ begin
   else if CurStep = ssPostInstall then
   begin
     AppendLog(CustomMessage('LogFilesDone'));
+    if (HasBundledYtdlpDef or HasBundledFfmpegDef) and WizardIsComponentSelected('streaming') then
+      AppendLog(CustomMessage('LogBundledToolsDone'));
     if WizardIsTaskSelected('desktopicon') or WizardIsTaskSelected('startmenuicon') then
       AppendLog(CustomMessage('LogShortcutsDone'));
 
-    if WizardIsTaskSelected('installytdlp') then
+    if WizardIsComponentSelected('streaming') and WizardIsTaskSelected('installytdlp') then
     begin
       if not HasYtDlp then
         RunWingetTask(

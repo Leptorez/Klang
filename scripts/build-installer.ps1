@@ -48,7 +48,16 @@ if ($missingArt.Count -gt 0) {
   if ($LASTEXITCODE -ne 0) { throw 'Failed to generate installer assets.' }
 }
 
-# 5. Locate Inno Setup Compiler (ISCC.exe)
+# 5. Detect optional bundled yt-dlp.exe / ffmpeg.exe in resources/bin/
+$bundledBinDir = Join-Path $root 'resources\bin'
+$hasBundledYtdlp = if (Test-Path (Join-Path $bundledBinDir 'yt-dlp.exe')) { 1 } else { 0 }
+$hasBundledFfmpeg = if (Test-Path (Join-Path $bundledBinDir 'ffmpeg.exe')) { 1 } else { 0 }
+Write-Host "    Bundled resources/bin: yt-dlp.exe=$($hasBundledYtdlp -eq 1), ffmpeg.exe=$($hasBundledFfmpeg -eq 1)"
+if ($hasBundledYtdlp -eq 0 -and $hasBundledFfmpeg -eq 0) {
+  Write-Host "    (Optional: place yt-dlp.exe and ffmpeg.exe in resources\bin\ to bundle them; installer still offers non-blocking winget install.)"
+}
+
+# 6. Locate Inno Setup Compiler (ISCC.exe)
 $iscc = $null
 $cmd = Get-Command iscc -ErrorAction SilentlyContinue
 if ($cmd) { $iscc = $cmd.Source }
@@ -68,8 +77,13 @@ if (-not $iscc) {
 }
 Write-Host "    Using ISCC: $iscc"
 
-# 6. Compile .iss script
-& $iscc "/DAppVersion=$version" "/DSourceDir=$unpackedDir" "/DOutputDir=$(Join-Path $root 'release')" $issPath
+# 7. Compile .iss script (klang.iss auto-checks BundledBinDir via FileExists)
+& $iscc `
+  "/DAppVersion=$version" `
+  "/DSourceDir=$unpackedDir" `
+  "/DOutputDir=$(Join-Path $root 'release')" `
+  "/DBundledBinDir=$bundledBinDir" `
+  $issPath
 if ($LASTEXITCODE -ne 0) {
   throw "ISCC failed with exit code $LASTEXITCODE"
 }
